@@ -2,69 +2,117 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Greenwood for Windows</title>
-<meta name="description" content="Make your own traveller and walk the forest of Fernbrook. Free download for Windows 10 and 11.">
-<meta property="og:title" content="Greenwood">
-<meta property="og:description" content="Make your own traveller and walk the forest of Fernbrook. Free download for Windows.">
-<meta property="og:image" content="https://jurie24102.github.io/greenwood/img/forest.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenwood 1.3.1 · A forest building game for Windows</title>
+<meta name="description" content="Explore Fernbrook, plan a woodland home and run a workshop. Download Greenwood 1.3.1 free for Windows 10 and 11 (64-bit).">
+<meta name="theme-color" content="#091e16">
+<meta property="og:title" content="Greenwood 1.3.1 · Build a home in Fernbrook">
+<meta property="og:description" content="Explore nine house plans, build with six materials and put your workshop to work. Free for Windows.">
+<meta property="og:image" content="https://jurie24102.github.io/greenwood/img/lodge.jpg">
+<meta property="og:image:alt" content="Millwright’s lodge in a sunlit woodland clearing">
 <link rel="icon" href="img/icon.png">
-<style>
-@font-face{font-family:Greenwood;src:url(text.ttf);font-display:swap}
-:root{--ink:#f3ead3;--soft:#cbbf9f;--gold:#e2b65a;--deep:#0a1f14;--moss:#12301f;--line:#6f5a2e}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--deep);color:var(--ink);font:1.125rem/1.65 Greenwood,Georgia,serif}
-a{color:var(--gold)}
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(1.5rem,5vw,5rem);background:linear-gradient(180deg,rgba(6,20,12,.15) 30%,rgba(6,20,12,.92) 92%,var(--deep)),url(img/forest.jpg) center/cover}
-.hero h1{margin:0 0 1rem;line-height:0}
-.hero h1 img{width:min(34rem,82vw);height:auto}
-.hero p{max-width:34rem;margin:0 0 1.75rem;font-size:1.3rem;line-height:1.5}
-.get{display:inline-block;padding:.9rem 2rem;border:2px solid var(--gold);border-radius:.6rem;background:linear-gradient(#9a5f18,#5f3509);color:#fff6df;text-decoration:none;font-size:1.35rem;box-shadow:0 .4rem 1.5rem rgba(0,0,0,.45)}
-.get:hover{background:linear-gradient(#b3721f,#74420d)}
-.get:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff6df;outline-offset:4px}
-.small{display:block;margin-top:.9rem;color:var(--soft);font-size:1rem}
-main{max-width:74rem;margin:0 auto;padding:clamp(3rem,8vw,6rem) clamp(1.25rem,5vw,3rem)}
-.row{display:grid;grid-template-columns:3fr 2fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;margin-bottom:clamp(3rem,7vw,5.5rem)}
-.row:nth-child(even) figure{order:2}
-.row:nth-child(even){grid-template-columns:2fr 3fr}
-figure{margin:0}
-figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:.5rem}
-h2{margin:0 0 .6rem;color:var(--gold);font-size:1.9rem;line-height:1.2;font-weight:normal;text-wrap:balance}
-.row p{margin:0}
-.install{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);padding:clamp(1.75rem,4vw,3rem);background:var(--moss);border:1px solid var(--line);border-radius:.75rem}
-ol{margin:0;padding-left:1.3rem}li{margin-bottom:.6rem}
-table{width:100%;border-collapse:collapse}th,td{padding:.45rem 0;border-bottom:1px solid rgba(226,182,90,.22);text-align:left;font-weight:normal;vertical-align:top}th{width:42%;color:var(--gold)}
-code{font:0.85rem/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:var(--soft)}
-footer{max-width:74rem;margin:0 auto;padding:0 clamp(1.25rem,5vw,3rem) 3rem;color:var(--soft);font-size:1rem}
-@media(max-width:52rem){.row,.row:nth-child(even),.install{grid-template-columns:1fr}.row:nth-child(even) figure{order:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="preload" href="text.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="forest.css">
+<script src="gallery.js" defer></script>
 </head>
 <body>
-<header class="hero">
-<h1><img src="img/title.png" alt="Greenwood" width="1200" height="298"></h1>
-<p>Make your own traveller and walk the forest of Fernbrook. Gather what grows there, craft with it and build a house.</p>
-<div><a class="get" href="https://github.com/jurie24102/greenwood/releases/latest/download/Greenwood-Setup.exe">Download for Windows</a>
-<span class="small">Free. Version 1.1.2, 307 MB. Windows 10 or 11, 64-bit.</span></div>
+<header class="hero" id="top">
+  <div class="landscape">
+    <img id="scene" src="img/lodge.jpg" alt="A two-storey timber lodge with glazed gables and a covered porch in Fernbrook" width="1680" height="945" fetchpriority="high">
+  </div>
+  <div class="welcome">
+    <h1><img src="img/title.png" alt="Greenwood" width="1200" height="298"></h1>
+    <p>Find a clearing in Fernbrook. Fell your first tree, raise a timber frame and light the furnace in a workshop of your own.</p>
+    <a class="get" href="https://github.com/jurie24102/greenwood/releases/download/v1.3.1/Greenwood-Setup.exe"><svg viewBox="0 0 20 20" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M0 0h9v9H0zm11 0h9v9h-9zM0 11h9v9H0zm11 0h9v9h-9z"/></svg>Download for Windows</a>
+    <p class="meta">Free &nbsp;·&nbsp; Version 1.3.1 &nbsp;·&nbsp; 350 MB<br>Windows 10 or 11, 64-bit</p>
+    <nav aria-label="On this page"><a href="#new">What’s new</a><a href="#install">Installation</a><a href="#controls">Controls</a></nav>
+  </div>
+  <div class="gallery" role="group" aria-label="Screenshots from Greenwood" hidden>
+    <button type="button" aria-label="Previous screenshot" data-step="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3l-7 7 7 7"/></svg></button>
+    <span aria-live="polite" id="caption">Millwright’s lodge</span>
+    <button type="button" aria-label="Next screenshot" data-step="1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7-7 7"/></svg></button>
+  </div>
 </header>
 <main>
-<section class="row"><figure><img src="img/character.jpg" alt="The character page, zoomed in on red braided hair" width="1600" height="900" loading="lazy"></figure><div><h2>Start with a face of your own</h2><p>Choose a body, face, eyes, brows, hair and beard. The view moves in close on whatever you are changing.</p></div></section>
-<section class="row"><figure><img src="img/behind.jpg" alt="The traveller in a green cape beside a brook and a wooden bridge" width="1600" height="900" loading="lazy"></figure><div><h2>See it through their eyes, or over their shoulder</h2><p>Walk, run, jump and crouch through the woods. Press V to change the view.</p></div></section>
-<section class="row"><figure><img src="img/inventory.jpg" alt="The inventory with berries, fiber, rope and clothes" width="1600" height="900" loading="lazy"></figure><div><h2>Gather, craft and wear it</h2><p>Pick berries and fiber, fell trees with an axe, break rocks with a pickaxe, and earn skill points to unlock blueprints. Rope armour can be worn as soon as it is made, and a fishing rod brings trout from the river.</p></div></section>
-<section class="row"><figure><img src="img/building.jpg" alt="Three small houses side by side: one of thatch, one of logs and one of stone" width="1600" height="900" loading="lazy"></figure><div><h2>Build a house of your own</h2><p>Start with a foundation, then add floors, walls, doors, windows, stairs and roofs in thatch, wood or stone. The materials can be mixed. Parts stand where you put them and snap together when they come close. Add a second storey, a balcony or a round hut.</p></div></section>
-<section class="row"><figure><img src="img/night.jpg" alt="The same brook at night under the moon" width="1600" height="900" loading="lazy"></figure><div><h2>Stay until dark</h2><p>The sun crosses the sky while you walk. After it sets, the moon and stars come out over the brook.</p></div></section>
-<section class="install" id="install">
-<div><h2>Installing</h2>
-<ol><li>Download <a href="https://github.com/jurie24102/greenwood/releases/latest/download/Greenwood-Setup.exe">Greenwood-Setup.exe</a> and open it.</li>
-<li>Windows may say it does not know the publisher, because the installer has no paid signature. If you downloaded it from this page, choose <b>More info</b>, then <b>Run anyway</b>.</li>
-<li>Follow the steps. Greenwood appears in the Start menu and on the desktop.</li></ol>
-<p>To remove it, open Windows Settings, then Apps. Your saved games stay on the computer.</p>
-<p class="small">SHA-256 of the installer<br><code>b26059463369d35552681a421d23d32244efbcca60373c4fdedad4c5f114fa78</code></p></div>
-<div><h2>Keys</h2>
-<table><tr><th>W A S D, mouse</th><td>Walk and look around</td></tr><tr><th>Shift</th><td>Run</td></tr><tr><th>Space</th><td>Jump. Hold for higher</td></tr><tr><th>Left Ctrl</th><td>Crouch</td></tr><tr><th>E</th><td>Harvest, fish, open doors. Hold for fiber</td></tr><tr><th>Left click</th><td>Chop or mine, hold to go on. Set down the part in your hand</td></tr><tr><th>R</th><td>Turn the part</td></tr><tr><th>X, held</th><td>Take a part down</td></tr><tr><th>Q</th><td>Eat the food in your hand</td></tr><tr><th>Tab, C, B</th><td>Inventory, crafting, blueprints</td></tr><tr><th>V</th><td>Change the view</td></tr><tr><th>Esc</th><td>Pause</td></tr></table></div>
-</section>
+  <section id="new" aria-labelledby="release">
+    <img class="seal" src="img/icon.png" width="78" height="78" alt="">
+    <p class="eyebrow">What’s new in 1.3.1</p>
+    <h2 id="release">From first shelter to working mill</h2>
+    <article>
+      <figure><a href="img/plans.jpg" aria-label="Enlarge the house plan screenshot"><img src="img/plans.jpg" width="1520" height="855" alt="The Plans menu with a cutaway view of Millwright’s lodge" loading="lazy"></a></figure>
+      <div>
+        <h3>Plan your first home</h3>
+        <p>Press <kbd>G</kbd> to choose from nine plans. Lift the roof to see each floor, then set the outline on the ground. Start with a thatched shelter or try a glasshouse in the orchard.</p>
+        <p>Unlock a blueprint with <kbd>B</kbd>, craft it with <kbd>C</kbd> and place the finished piece from your hotbar. Hold <kbd>X</kbd> to take it back into your pack.</p>
+      </div>
+    </article>
+    <article>
+      <figure><a href="img/glasshouse.jpg" aria-label="Enlarge the glasshouse screenshot"><img src="img/glasshouse.jpg" width="1680" height="945" alt="Sunlight shining through the glazed roof and walls of the orchard glasshouse" loading="lazy"></a></figure>
+      <div>
+        <h3>Fit the house to the land</h3>
+        <p>Adjust foundations on a slope, tuck a quarter wall beneath the stairs or set a glass roof over a brick room. Mix thatch, wood, stone, brick, glass and iron across 79 shapes.</p>
+        <p>Choose from 474 structural pieces and 26 stations, furnishings and utilities. Save your own layout to build it again in another clearing.</p>
+      </div>
+    </article>
+    <article>
+      <figure><a href="img/workshop.jpg" aria-label="Enlarge the workshop screenshot"><img src="img/workshop.jpg" width="1440" height="810" alt="Workshop desk listing the furnace, stone crusher and materials in nearby storage" loading="lazy"></a></figure>
+      <div>
+        <h3>Make your own glass</h3>
+        <p>Crush stone into sand, fire it in a furnace and use the panes in your next build. A supply chest shares materials between nearby stations.</p>
+        <p>Check the workshop desk to see what’s running, what’s missing and where supplies are stored. Move a station with <kbd>H</kbd> to keep its contents and queued work.</p>
+      </div>
+    </article>
+    <article>
+      <figure><a href="img/morning.jpg" aria-label="Enlarge the Fernbrook screenshot"><img src="img/morning.jpg" width="1920" height="1080" alt="A traveller facing the footbridge over Fernbrook on the first morning" loading="lazy"></a></figure>
+      <div>
+        <h3>Follow the brook</h3>
+        <p>Create a traveller, gather berries and fish for trout. Switch views with <kbd>V</kbd> and follow the trail to Southwatch. Listen to your footsteps change as you leave the grass for a wooden floor.</p>
+        <p>In this update your grip shifts with your stride when carrying an axe or pickaxe. Expanded inventories also keep stacks beyond the first 106 slots when you save and reload.</p>
+        <a href="https://github.com/jurie24102/greenwood/releases/tag/v1.3.1">Read the release notes <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  </section>
+  <section id="install" aria-labelledby="install-title">
+    <div>
+      <h2 id="install-title">Install or update</h2>
+      <p>Windows 10 or 11, 64-bit &nbsp;·&nbsp; 350 MB</p>
+      <ol>
+        <li>Close Greenwood. If you’re updating, back up your journeys before you install.</li>
+        <li>Download <a href="https://github.com/jurie24102/greenwood/releases/download/v1.3.1/Greenwood-Setup.exe">Greenwood-Setup.exe</a>. The installer is unsigned, so Windows may show an unknown publisher warning. Check the file before opening it.</li>
+        <li>Run the installer, then open Greenwood from the Start menu. Look for <b>1.3.1</b> and build <b>3DE85924</b> on the title screen.</li>
+      </ol>
+      <details><summary>Verify the installer</summary>
+        <p>In PowerShell, open the folder containing the download and run</p>
+        <code>Get-FileHash .\Greenwood-Setup.exe -Algorithm SHA256</code>
+        <p>Compare the result with this SHA-256 value. If it differs, discard the file.</p>
+        <code id="sha256">5244414216f7aa910007fbcf39af65b6cb9c935d34c238117d00ecbd53dcf821</code>
+        <a href="https://github.com/jurie24102/greenwood/releases/download/v1.3.1/Greenwood-Setup.exe.sha256">Download the checksum</a>
+      </details>
+      <details><summary>Find your saved journeys</summary>
+        <p>Press Windows + R and paste this folder path, then press Enter.</p>
+        <code>%USERPROFILE%\AppData\LocalLow\Greenwood\Greenwood\Journeys</code>
+        <p>Copy this folder somewhere safe. Updating or uninstalling keeps your journeys separate from the game files. For expanded inventories, use 1.3.1 or later to keep all your items.</p>
+      </details>
+    </div>
+    <div id="controls">
+      <h2>Controls</h2>
+      <table aria-label="Greenwood keyboard and mouse controls">
+        <tr><th scope="row">W A S D · Mouse</th><td>Move and look around</td></tr>
+        <tr><th scope="row">Shift · Space · Ctrl</th><td>Run, jump or crouch</td></tr>
+        <tr><th scope="row">E</th><td>Gather, fish or use a station</td></tr>
+        <tr><th scope="row">Left click</th><td>Chop, mine or place a part</td></tr>
+        <tr><th scope="row">I or Tab</th><td>Open inventory</td></tr>
+        <tr><th scope="row">B · C</th><td>Learn blueprints or craft</td></tr>
+        <tr><th scope="row">G</th><td>Open plans and field guide</td></tr>
+        <tr><th scope="row">R · Q</th><td>Rotate or change snap point</td></tr>
+        <tr><th scope="row">Q with food</th><td>Eat when tools are put away</td></tr>
+        <tr><th scope="row">H · Hold X</th><td>Move a station or reclaim a part</td></tr>
+        <tr><th scope="row">V · J</th><td>Switch view or open journal</td></tr>
+        <tr><th scope="row">F1 · Esc</th><td>Show controls or pause</td></tr>
+      </table>
+    </div>
+  </section>
 </main>
-<footer>Lettering based on STIX Two Text, under the <a href="OFL.txt">SIL Open Font License</a>. Characters began as CC0 models from the MakeHuman community. Made with Unity.</footer>
+<footer><a href="#top">Back to top ↑</a>Lettering based on STIX Two Text, under the <a href="OFL.txt">SIL Open Font License</a>. Characters began as CC0 models from the MakeHuman community. Made with Unity.</footer>
 </body>
 </html>
