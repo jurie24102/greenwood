@@ -10,18 +10,21 @@
 <meta property="og:description" content="Explore nine house plans, build with six materials and put your workshop to work. Free for Windows.">
 <meta property="og:image" content="https://jurie24102.github.io/greenwood/img/lodge.jpg">
 <meta property="og:image:alt" content="Millwright’s lodge in a sunlit woodland clearing">
-<link rel="icon" href="img/icon.png">
-<link rel="preload" href="text.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="icon" href="img/favicon.png">
+<link rel="preload" href="text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="forest.css">
 <script src="gallery.js" defer></script>
 </head>
 <body>
 <header class="hero" id="top">
   <div class="landscape">
-    <img id="scene" src="img/lodge.jpg" alt="A two-storey timber lodge with glazed gables and a covered porch in Fernbrook" width="1680" height="945" fetchpriority="high">
+    <picture>
+      <source id="sharp" type="image/avif" srcset="img/lodge-640.avif 640w, img/lodge-1040.avif 1040w, img/lodge-full.avif 1680w" sizes="(max-width:60rem) max(100vw,46rem), max(78vw,155vh)">
+      <img id="scene" src="img/lodge-1040.webp" srcset="img/lodge-640.webp 640w, img/lodge-1040.webp 1040w, img/lodge-full.webp 1680w" sizes="(max-width:60rem) max(100vw,46rem), max(78vw,155vh)" alt="A two-storey timber lodge with glazed gables and a covered porch in Fernbrook" width="1680" height="945" fetchpriority="high">
+    </picture>
   </div>
   <div class="welcome">
-    <h1><img src="img/title.png" alt="Greenwood" width="1200" height="298"></h1>
+    <h1><picture><source type="image/avif" srcset="img/title-640.avif 640w, img/title-1200.avif 1200w" sizes="(max-width:60rem) min(91vw,30rem), min(42vw,39rem)"><img src="img/title-640.webp" srcset="img/title-640.webp 640w, img/title-1200.webp 1200w" sizes="(max-width:60rem) min(91vw,30rem), min(42vw,39rem)" alt="Greenwood" width="1200" height="298"></picture></h1>
     <p>Find a clearing in Fernbrook. Fell your first tree, raise a timber frame and light the furnace in a workshop of your own.</p>
     <a class="get" href="https://github.com/jurie24102/greenwood/releases/download/v1.3.2/Greenwood-Setup.exe"><svg viewBox="0 0 20 20" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M0 0h9v9H0zm11 0h9v9h-9zM0 11h9v9H0zm11 0h9v9h-9z"/></svg>Download for Windows</a>
     <p class="meta">Free &nbsp;·&nbsp; Version 1.3.2 &nbsp;·&nbsp; 349 MB<br>Windows 10 or 11, 64-bit</p>
@@ -35,11 +38,11 @@
 </header>
 <main>
   <section id="new" aria-labelledby="release">
-    <img class="seal" src="img/icon.png" width="78" height="78" alt="">
+    <img class="seal" src="img/seal.webp" width="78" height="78" alt="">
     <p class="eyebrow">What’s new in 1.3.2</p>
     <h2 id="release">A house that fits together</h2>
     <article>
-      <figure><a href="img/cottage.jpg" aria-label="Enlarge the cottage screenshot"><img src="img/cottage.jpg" width="1440" height="810" alt="A log cottage with a double door and a shuttered window in a woodland clearing" loading="lazy"></a></figure>
+      <figure><a href="img/cottage-full.webp" aria-label="Enlarge the cottage screenshot"><picture><source type="image/avif" srcset="img/cottage-640.avif 640w, img/cottage-1040.avif 1040w, img/cottage-full.avif 1680w" sizes="(max-width:60rem) min(90vw,41rem), 41rem"><img src="img/cottage-1040.webp" srcset="img/cottage-640.webp 640w, img/cottage-1040.webp 1040w, img/cottage-full.webp 1680w" sizes="(max-width:60rem) min(90vw,41rem), 41rem" width="1440" height="810" alt="A log cottage with a double door and a shuttered window in a woodland clearing" loading="lazy"></picture></a></figure>
       <div>
         <h3>Walls that meet</h3>
         <p>Neighbouring pieces now join into one. Walls share their posts, floors run on from room to room and roofs close without gaps, even when you mix materials.</p>
@@ -47,7 +50,7 @@
       </div>
     </article>
     <article>
-      <figure><a href="img/plans.jpg" aria-label="Enlarge the house plan screenshot"><img src="img/plans.jpg" width="1520" height="855" alt="The Plans menu with a cutaway view of Millwright’s lodge" loading="lazy"></a></figure>
+      <figure><a href="img/plans-full.webp" aria-label="Enlarge the house plan screenshot"><picture><source type="image/avif" srcset="img/plans-640.avif 640w, img/plans-1040.avif 1040w, img/plans-full.avif 1520w" sizes="(max-width:60rem) min(90vw,41rem), 41rem"><img src="img/plans-1040.webp" srcset="img/plans-640.webp 640w, img/plans-1040.webp 1040w, img/plans-full.webp 1520w" sizes="(max-width:60rem) min(90vw,41rem), 41rem" width="1520" height="855" alt="The Plans menu with a cutaway view of Millwright’s lodge" loading="lazy"></picture></a></figure>
       <div>
         <h3>Plan your first home</h3>
         <p>Press <kbd>G</kbd> to choose from nine plans. Lift the roof to see each floor, then set the outline on the ground. Start with a thatched shelter or try a glasshouse in the orchard.</p>
@@ -56,7 +59,7 @@
       </div>
     </article>
     <article>
-      <figure><a href="img/glasshouse.jpg" aria-label="Enlarge the glasshouse screenshot"><img src="img/glasshouse.jpg" width="1680" height="945" alt="Sunlight shining through the glazed roof and walls of the orchard glasshouse" loading="lazy"></a></figure>
+      <figure><a href="img/glasshouse-full.webp" aria-label="Enlarge the glasshouse screenshot"><picture><source type="image/avif" srcset="img/glasshouse-640.avif 640w, img/glasshouse-1040.avif 1040w, img/glasshouse-full.avif 1680w" sizes="(max-width:60rem) min(90vw,41rem), 41rem"><img src="img/glasshouse-1040.webp" srcset="img/glasshouse-640.webp 640w, img/glasshouse-1040.webp 1040w, img/glasshouse-full.webp 1680w" sizes="(max-width:60rem) min(90vw,41rem), 41rem" width="1680" height="945" alt="Sunlight shining through the glazed roof and walls of the orchard glasshouse" loading="lazy"></picture></a></figure>
       <div>
         <h3>Fit the house to the land</h3>
         <p>Adjust foundations on a slope, tuck a quarter wall beneath the stairs or set a glass roof over a brick room. Mix thatch, wood, stone, brick, glass and iron across 79 shapes.</p>
@@ -64,7 +67,7 @@
       </div>
     </article>
     <article>
-      <figure><a href="img/workshop.jpg" aria-label="Enlarge the workshop screenshot"><img src="img/workshop.jpg" width="1440" height="810" alt="Workshop desk listing the furnace, stone crusher and materials in nearby storage" loading="lazy"></a></figure>
+      <figure><a href="img/workshop-full.webp" aria-label="Enlarge the workshop screenshot"><picture><source type="image/avif" srcset="img/workshop-640.avif 640w, img/workshop-1040.avif 1040w, img/workshop-full.avif 1440w" sizes="(max-width:60rem) min(90vw,41rem), 41rem"><img src="img/workshop-1040.webp" srcset="img/workshop-640.webp 640w, img/workshop-1040.webp 1040w, img/workshop-full.webp 1440w" sizes="(max-width:60rem) min(90vw,41rem), 41rem" width="1440" height="810" alt="Workshop desk listing the furnace, stone crusher and materials in nearby storage" loading="lazy"></picture></a></figure>
       <div>
         <h3>Make your own glass</h3>
         <p>Crush stone into sand, fire it in a furnace and use the panes in your next build. A supply chest shares materials between nearby stations.</p>
@@ -72,7 +75,7 @@
       </div>
     </article>
     <article>
-      <figure><a href="img/morning.jpg" aria-label="Enlarge the Fernbrook screenshot"><img src="img/morning.jpg" width="1920" height="1080" alt="A traveller facing the footbridge over Fernbrook on the first morning" loading="lazy"></a></figure>
+      <figure><a href="img/morning-full.webp" aria-label="Enlarge the Fernbrook screenshot"><picture><source type="image/avif" srcset="img/morning-640.avif 640w, img/morning-1040.avif 1040w, img/morning-full.avif 1680w" sizes="(max-width:60rem) min(90vw,41rem), 41rem"><img src="img/morning-1040.webp" srcset="img/morning-640.webp 640w, img/morning-1040.webp 1040w, img/morning-full.webp 1680w" sizes="(max-width:60rem) min(90vw,41rem), 41rem" width="1920" height="1080" alt="A traveller facing the footbridge over Fernbrook on the first morning" loading="lazy"></picture></a></figure>
       <div>
         <h3>Follow the brook</h3>
         <p>Create a traveller, gather berries and fish for trout. Switch views with <kbd>V</kbd> and follow the trail to Southwatch. Listen to your footsteps change as you leave the grass for a wooden floor.</p>

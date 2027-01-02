@@ -1,4 +1,4 @@
-@font-face{font-family:Greenwood;src:url(text.ttf);font-display:swap}
+@font-face{font-family:Greenwood;src:url(text.woff2) format('woff2'),url(text.ttf);font-display:swap}
 :root{--ink:#fff5dc;--soft:#dfd7be;--gold:#f5cd7b;--deep:#091e16;--line:#887444}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:2rem}
@@ -10,7 +10,8 @@ img{display:block;max-width:100%;height:auto}
 .hero{
   position:relative;isolation:isolate;display:grid;align-items:center;
   min-height:clamp(39rem,87svh,62rem);padding:4.5rem 6vw 6rem;
-  background:linear-gradient(#071c12aa,#03190ec9),url(img/forest.jpg) left center/cover;
+  background:linear-gradient(#071c12aa,#03190ec9),url(img/forest-dim.webp) left center/cover;
+  background-image:linear-gradient(#071c12aa,#03190ec9),image-set(url(img/forest-dim.avif) type('image/avif'),url(img/forest-dim.webp) type('image/webp'));
   border-bottom:1px solid #b39955;
 }
 .landscape,.landscape::after{position:absolute;inset:0}
